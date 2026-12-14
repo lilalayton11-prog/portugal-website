@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lila Layton's student portfolio, résumé, and reflections on Portuguese culture.">
+  <title>Lila Layton | Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --ink:#18344a; --ocean:#164f68; --tile:#d99a51; --cream:#f7f4ee; }
+    body { color:var(--ink); background:var(--cream); }
+    .navbar { background:#123b52; }
+    .hero { background:linear-gradient(125deg,#123b52,#246a78); color:#fff; }
+    .hero .lead { max-width:42rem; }
+    .eyebrow { color:#f4c785; letter-spacing:.13em; text-transform:uppercase; font-size:.78rem; font-weight:700; }
+    .section-label { color:#a85e29; letter-spacing:.12em; text-transform:uppercase; font-weight:700; font-size:.78rem; }
+    .resume-card, .feature-card { border:0; box-shadow:0 12px 32px #18344a12; }
+    .resume-card { border-top:4px solid var(--tile); }
+    .resume-date { color:#687985; font-size:.9rem; }
+    .portfolio-footer { background:#123b52; color:#e8eff1; }
+    .btn-warm { background:#d99a51; color:#18344a; border:0; font-weight:700; }
+    .btn-warm:hover { background:#edb86f; color:#18344a; }
+    @media (min-width: 992px) { .hero { min-height:68vh; display:flex; align-items:center; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html">Lila Layton</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portugal">Portugal</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resume">Résumé</a></li>
+          <li class="nav-item"><a class="nav-link" href="scratch.html">Culture page</a></li>
+          <li class="nav-item"><a class="btn btn-warm btn-sm ms-lg-2" href="app.html">Try Phrase Passport</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container py-lg-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <p class="eyebrow mb-3">Student portfolio · People-centered work</p>
+          <h1 class="display-3 fw-semibold">Hello, I’m Lila.</h1>
+          <p class="lead mt-3">I’m a BYU pre-business student interested in Human Resource Management. I enjoy helping people feel supported, learning from new cultures, and finding ways thoughtful teamwork can make a difference.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-warm btn-lg" href="#resume">View my résumé</a>
+            <a class="btn btn-outline-light btn-lg" href="scratch.html">Explore my Portugal page</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <img class="img-fluid rounded-4 shadow" src="assets/portugal.svg" alt="Illustration of Lisbon rooftops, a yellow tram, and blue tile patterns">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="py-5">
+      <div class="container py-lg-4">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-8">
+            <p class="section-label">A little about me</p>
+            <h2 class="display-6 fw-semibold">Curious about people and how they thrive</h2>
+            <p class="fs-5 mt-3">My experience in caregiving, customer service, and volunteer work has taught me to listen carefully, adapt, and help a team stay organized. I’m excited to keep learning about the ways strong workplaces and compassionate care help people do their best.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portugal" class="py-5 bg-white">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="section-label">A place that stays with me</p>
+            <h2 class="display-6 fw-semibold">Portugal, with a little more wonder</h2>
+            <p class="fs-5">Serving in Portugal gave me the chance to learn a language, build relationships, and experience everyday life in another culture. This site is a small collection of the details I love sharing—from familiar phrases to foods and places that make Portugal feel special to me.</p>
+            <a class="link-dark fw-semibold" href="scratch.html">Read my Portugal culture page <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="col-lg-6">
+            <div class="card feature-card rounded-4 overflow-hidden">
+              <img src="assets/portugal.svg" class="card-img-top" alt="Colorful illustrated rooftops inspired by Lisbon">
+              <div class="card-body p-4">
+                <h3 class="h5">A personal perspective</h3>
+                <p class="card-text mb-0">The best memories are often made in small moments: learning a greeting, sharing a meal, or finding your way through a new neighborhood.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume" class="py-5">
+      <div class="container py-lg-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div><p class="section-label mb-2">Résumé</p><h2 class="display-6 fw-semibold mb-0">Experience built around people</h2></div>
+          <a class="btn btn-outline-dark" href="#education">Jump to education</a>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="card resume-card rounded-3 h-100"><div class="card-body p-4">
+              <h3 class="h4 mb-4">Experience</h3>
+              <article class="mb-4"><div class="d-flex flex-wrap justify-content-between gap-2"><h4 class="h6 fw-bold mb-1">Caregiver / Respite Worker · GIV.CARE</h4><span class="resume-date">Oct 2024–Present</span></div><ul class="mb-0"><li>Provide dependable individualized care in a safe, supportive environment.</li><li>Communicate with family members about needs, schedules, and daily activities.</li><li>Manage changing priorities with patience, discretion, and sound judgment.</li></ul></article>
+              <article class="mb-4"><div class="d-flex flex-wrap justify-content-between gap-2"><h4 class="h6 fw-bold mb-1">Certified Nursing Assistant · Legacy Village in Provo</h4><span class="resume-date">Aug 2023–Oct 2024</span></div><ul class="mb-0"><li>Supported residents with daily care while protecting comfort and dignity.</li><li>Noticed resident needs and shared relevant concerns with the care team.</li><li>Helped maintain a safe, clean, and supportive environment.</li></ul></article>
+              <article class="mb-4"><div class="d-flex flex-wrap justify-content-between gap-2"><h4 class="h6 fw-bold mb-1">Volunteer Representative · The Church of Jesus Christ of Latter-day Saints</h4><span class="resume-date">Dec 2023–Jun 2024</span></div><ul class="mb-0"><li>Built relationships with people from diverse backgrounds in English and Portuguese.</li><li>Worked with other volunteers to set goals, organize schedules, and coordinate daily activities.</li><li>Trained and supported volunteers in communication, planning, and goal achievement.</li></ul></article>
+              <article><div class="d-flex flex-wrap justify-content-between gap-2"><h4 class="h6 fw-bold mb-1">Team Member · Panda Express</h4><span class="resume-date">Dec 2020–Nov 2023</span></div><ul class="mb-0"><li>Trained new employees in daily operations, workplace procedures, and customer service.</li><li>Handled opening and closing responsibilities and accurate cash transactions.</li><li>Collaborated with teammates in a fast-paced customer service environment.</li></ul></article>
+            </div></div>
+          </div>
+          <div class="col-lg-5">
+            <div id="education" class="card resume-card rounded-3 mb-4"><div class="card-body p-4">
+              <h3 class="h4 mb-3">Education</h3>
+              <h4 class="h6 fw-bold mb-1">Brigham Young University · Provo, Utah</h4><p class="mb-1">Undergraduate student · Intended major: Human Resource Management</p><p class="resume-date">2025–Present</p>
+              <hr>
+              <h4 class="h6 fw-bold mb-1">Utah Tech University · St. George, Utah</h4><p class="mb-1">Undergraduate coursework</p><p class="resume-date mb-0">2022–2023</p>
+            </div></div>
+            <div class="card resume-card rounded-3"><div class="card-body p-4">
+              <h3 class="h4 mb-3">Skills & certifications</h3>
+              <div class="d-flex flex-wrap gap-2"><span class="badge text-bg-light border">Portuguese</span><span class="badge text-bg-light border">Conversational Spanish</span><span class="badge text-bg-light border">Interpersonal communication</span><span class="badge text-bg-light border">Organization</span><span class="badge text-bg-light border">Team collaboration</span><span class="badge text-bg-light border">Patient care</span><span class="badge text-bg-light border">Customer service</span><span class="badge text-bg-light border">CPR / First Aid</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portfolio-footer py-4">
+    <div class="container d-flex flex-wrap justify-content-between gap-3 align-items-center">
+      <span>© <span id="year"></span> Lila Layton</span>
+      <div class="d-flex gap-3"><a class="link-light" href="scratch.html">Portugal culture page</a><a class="link-light" href="app.html">Phrase Passport</a><a class="link-light" href="#mainNav">Back to top</a></div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

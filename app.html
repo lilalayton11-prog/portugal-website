@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice useful European Portuguese phrases with a short interactive quiz.">
+  <title>Phrase Passport | Portugal, Up Close</title>
+  <style>
+    :root { --ink:#17384a; --blue:#286678; --gold:#e0a653; --cream:#f5f0e7; --paper:#fffdf9; --green:#3e796b; --rose:#a85348; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:Arial,Helvetica,sans-serif; background:linear-gradient(145deg,#dfeceb,var(--cream) 58%,#f0ddc4); }
+    a { color:inherit; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:17px max(5vw,20px); background:var(--ink); color:white; }
+    .brand { color:white; text-decoration:none; font-weight:700; letter-spacing:.02em; }
+    .top-links { display:flex; flex-wrap:wrap; gap:18px; font-size:.9rem; }
+    .top-links a { color:#f4d7a9; }
+    main { width:min(1000px,calc(100% - 32px)); margin:48px auto; }
+    .intro { text-align:center; max-width:700px; margin:0 auto 26px; }
+    .eyebrow { margin:0 0 8px; color:#a85e29; text-transform:uppercase; font-size:.75rem; font-weight:800; letter-spacing:.14em; }
+    h1 { margin:0; font-family:Georgia,serif; font-size:clamp(2.2rem,5vw,3.8rem); line-height:1.08; }
+    .intro p:last-child { color:#5e7075; font-size:1.05rem; }
+    .app-card { overflow:hidden; border:1px solid #d9e1dc; border-radius:20px; background:var(--paper); box-shadow:0 18px 50px #18344a18; }
+    .controls { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 22px; background:#edf3f0; border-bottom:1px solid #d9e1dc; }
+    .category-wrap { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .category-label { margin-right:3px; font-size:.85rem; font-weight:700; }
+    .category-button { border:1px solid #b9cac5; border-radius:999px; padding:8px 13px; color:var(--ink); background:white; cursor:pointer; font-weight:700; }
+    .category-button[aria-pressed="true"] { border-color:var(--blue); background:var(--blue); color:white; }
+    .scoreline { display:flex; gap:16px; color:#53666d; font-size:.9rem; }
+    .scoreline strong { color:var(--ink); }
+    .quiz { padding:clamp(22px,5vw,48px); }
+    .progress-row { display:flex; justify-content:space-between; gap:12px; color:#65767a; font-size:.9rem; }
+    .progress-track { height:8px; margin:10px 0 30px; overflow:hidden; border-radius:999px; background:#e8ece8; }
+    .progress-fill { width:0; height:100%; background:var(--gold); transition:width .25s ease; }
+    .phrase-label { color:#a85e29; text-transform:uppercase; letter-spacing:.13em; font-size:.73rem; font-weight:800; }
+    .phrase { margin:7px 0 5px; font-family:Georgia,serif; font-size:clamp(1.8rem,5vw,3rem); line-height:1.15; }
+    .context { margin:0 0 20px; color:#68777a; }
+    .speak-button { margin-bottom:22px; padding:8px 13px; border:1px solid #b7cbc6; border-radius:9px; color:var(--ink); background:#f5faf8; cursor:pointer; font-weight:700; }
+    .answers { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .answer { min-height:62px; padding:13px 16px; border:1px solid #d6ded9; border-radius:12px; color:var(--ink); background:white; text-align:left; cursor:pointer; font-size:1rem; transition:transform .12s ease,border-color .12s ease,background .12s ease; }
+    .answer:hover:not(:disabled) { transform:translateY(-2px); border-color:var(--blue); }
+    .answer:disabled { cursor:default; }
+    .answer.correct { border-color:#4f927d; background:#e5f3ec; }
+    .answer.incorrect { border-color:#d4887e; background:#fae9e6; }
+    .feedback { min-height:30px; margin:17px 0 8px; font-weight:700; }
+    .feedback.good { color:var(--green); }
+    .feedback.bad { color:var(--rose); }
+    .button-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:12px; }
+    .primary-button { border:0; border-radius:10px; padding:12px 20px; color:#172f3b; background:var(--gold); cursor:pointer; font-size:1rem; font-weight:800; }
+    .primary-button:disabled { opacity:.45; cursor:not-allowed; }
+    .quiet-button { border:0; color:#4f6972; background:transparent; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+    .help-note { margin:0; color:#718084; font-size:.87rem; }
+    .finish { padding:44px 20px; text-align:center; }
+    .finish h2 { margin:0; font-family:Georgia,serif; font-size:2.5rem; }
+    .finish p { color:#5e7075; }
+    .app-footer { margin-top:22px; text-align:center; color:#5b6d72; font-size:.9rem; }
+    .app-footer a { color:#14586c; font-weight:700; }
+    @media(max-width:650px) { .topbar { align-items:flex-start; flex-direction:column; } .controls { align-items:flex-start; flex-direction:column; } .answers { grid-template-columns:1fr; } .button-row { align-items:flex-start; flex-direction:column; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Portugal, Up Close</a>
+    <nav class="top-links" aria-label="Main navigation"><a href="scratch.html">Culture page</a><a href="index.html#resume">Résumé</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">A tiny language-learning game</p>
+      <h1>Phrase Passport</h1>
+      <p>Practice European Portuguese phrases for everyday moments. Pick a category, listen to the phrase, and see how many you can get right.</p>
+    </section>
+
+    <section class="app-card" aria-label="Portuguese phrase quiz">
+      <div class="controls">
+        <div class="category-wrap" role="group" aria-label="Choose a phrase category">
+          <span class="category-label">Practice:</span>
+          <button class="category-button" data-category="all" aria-pressed="true">All phrases</button>
+          <button class="category-button" data-category="greetings" aria-pressed="false">Greetings</button>
+          <button class="category-button" data-category="cafe" aria-pressed="false">Café</button>
+          <button class="category-button" data-category="travel" aria-pressed="false">Getting around</button>
+        </div>
+        <div class="scoreline" aria-live="polite"><span>Score <strong id="score">0</strong></span><span>Best <strong id="best">0</strong></span></div>
+      </div>
+      <div class="quiz" id="quiz">
+        <div class="progress-row"><span id="round-label">Question 1 of 5</span><span id="accuracy-label">Ready when you are</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+        <p class="phrase-label">What does this mean?</p>
+        <h2 class="phrase" id="phrase">Olá, bom dia!</h2>
+        <p class="context" id="context">A friendly greeting in the morning.</p>
+        <button class="speak-button" id="speak" type="button">🔊 Hear pronunciation</button>
+        <div class="answers" id="answers" role="group" aria-label="Choose the English meaning"></div>
+        <p class="feedback" id="feedback" aria-live="polite">Choose the best meaning to begin.</p>
+        <div class="button-row">
+          <p class="help-note">Tip: Say the phrase out loud after you hear it.</p>
+          <button class="primary-button" id="next" type="button" disabled>Next phrase →</button>
+        </div>
+      </div>
+      <div class="finish" id="finish" hidden>
+        <p class="eyebrow">Practice complete</p>
+        <h2 id="finish-title">Muito bem!</h2>
+        <p id="finish-copy"></p>
+        <button class="primary-button" id="again" type="button">Practice again</button>
+      </div>
+    </section>
+    <p class="app-footer">Made with curiosity and a little help from AI · <a href="scratch.html">Back to the Portugal page</a></p>
+  </main>
+
+  <script>
+    // The phrase set, category filter, speech button, and saved best score make this a small but complete practice tool.
+    const phrases = [
+      {pt:'Olá, bom dia!', en:'Hello, good morning!', category:'greetings', context:'A friendly greeting in the morning.'},
+      {pt:'Muito prazer.', en:'Nice to meet you.', category:'greetings', context:'A polite phrase when you meet someone.'},
+      {pt:'Como está?', en:'How are you?', category:'greetings', context:'A polite way to ask how someone is doing.'},
+      {pt:'Queria um café, por favor.', en:'I would like a coffee, please.', category:'cafe', context:'A courteous way to order at a café.'},
+      {pt:'A conta, por favor.', en:'The bill, please.', category:'cafe', context:'Ask for the check at the end of a meal.'},
+      {pt:'Tem uma mesa para duas pessoas?', en:'Do you have a table for two?', category:'cafe', context:'Useful when arriving at a restaurant.'},
+      {pt:'Onde fica a estação?', en:'Where is the station?', category:'travel', context:'Ask where the station is.'},
+      {pt:'Vire à esquerda.', en:'Turn left.', category:'travel', context:'A direction you might hear while finding your way.'},
+      {pt:'Pode ajudar-me?', en:'Can you help me?', category:'travel', context:'A useful phrase when you need a hand.'},
+      {pt:'Não compreendo.', en:'I do not understand.', category:'travel', context:'A simple phrase to use when you need something repeated.'}
+    ];
+    const distractors = ['Good evening!', 'Where is the bathroom?', 'Thank you very much.', 'I would like some water, please.', 'How much does it cost?', 'See you tomorrow.', 'The train is late.', 'A table near the window, please.', 'I am learning Portuguese.', 'Have a nice day!'];
+    const roundSize = 5;
+    let category = 'all', deck = [], index = 0, score = 0, answered = false;
+    let best = Number(localStorage.getItem('phrasePassportBest') || 0);
+    const $ = id => document.getElementById(id);
+    $('best').textContent = best;
+
+    function shuffle(items) { return [...items].sort(() => Math.random() - 0.5); }
+    function startRound() {
+      const available = phrases.filter(item => category === 'all' || item.category === category);
+      deck = shuffle(available).slice(0, Math.min(roundSize, available.length));
+      index = 0; score = 0; answered = false;
+      $('score').textContent = score;
+      $('quiz').hidden = false; $('finish').hidden = true;
+      renderQuestion();
+    }
+    function renderQuestion() {
+      const item = deck[index]; answered = false;
+      $('round-label').textContent = `Question ${index + 1} of ${deck.length}`;
+      $('accuracy-label').textContent = index ? `${score} correct so far` : 'Ready when you are';
+      $('phrase').textContent = item.pt;
+      $('context').textContent = item.context;
+      $('feedback').textContent = 'Choose the best meaning.';
+      $('feedback').className = 'feedback';
+      $('next').disabled = true;
+      const track = document.querySelector('[role="progressbar"]');
+      track.setAttribute('aria-valuemax', deck.length); track.setAttribute('aria-valuenow', index);
+      $('progress-fill').style.width = `${(index / deck.length) * 100}%`;
+      const options = shuffle([item.en, ...shuffle(distractors.filter(x => x !== item.en)).slice(0,3)]);
+      $('answers').replaceChildren(...options.map(text => {
+        const button = document.createElement('button');
+        button.className = 'answer'; button.type = 'button'; button.textContent = text;
+        button.addEventListener('click', () => chooseAnswer(button, item.en));
+        return button;
+      }));
+    }
+    function chooseAnswer(button, correct) {
+      if (answered) return;
+      answered = true;
+      document.querySelectorAll('.answer').forEach(option => {
+        option.disabled = true;
+        if (option.textContent === correct) option.classList.add('correct');
+      });
+      if (button.textContent === correct) {
+        score++; $('score').textContent = score;
+        $('feedback').textContent = 'Correct! Muito bem!'; $('feedback').className = 'feedback good';
+      } else {
+        button.classList.add('incorrect');
+        $('feedback').textContent = `Not quite. The answer is “${correct}” — you’ve got the next one.`;
+        $('feedback').className = 'feedback bad';
+      }
+      $('accuracy-label').textContent = `${score} correct so far`;
+      $('next').disabled = false;
+      if (score > best) { best = score; localStorage.setItem('phrasePassportBest', best); $('best').textContent = best; }
+    }
+    function nextQuestion() {
+      index++;
+      if (index >= deck.length) return finishRound();
+      renderQuestion();
+    }
+    function finishRound() {
+      $('quiz').hidden = true; $('finish').hidden = false;
+      $('progress-fill').style.width = '100%';
+      $('finish-title').textContent = score === deck.length ? 'Perfeito!' : score >= 3 ? 'Muito bem!' : 'Boa tentativa!';
+      $('finish-copy').textContent = `You got ${score} out of ${deck.length} correct. Your best score for one round is ${best}. Choose a category and keep practicing.`;
+    }
+    document.querySelectorAll('.category-button').forEach(button => button.addEventListener('click', () => {
+      category = button.dataset.category;
+      document.querySelectorAll('.category-button').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+      startRound();
+    }));
+    $('next').addEventListener('click', nextQuestion);
+    $('again').addEventListener('click', startRound);
+    $('speak').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) { $('feedback').textContent = 'Speech playback is not available in this browser.'; return; }
+      const utterance = new SpeechSynthesisUtterance($('phrase').textContent);
+      utterance.lang = 'pt-PT'; utterance.rate = 0.86; speechSynthesis.cancel(); speechSynthesis.speak(utterance);
+    });
+    startRound();
+  </script>
+</body>
+</html>
